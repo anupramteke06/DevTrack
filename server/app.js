@@ -2,12 +2,20 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 
+const authRoutes = require("./routes/authRoutes");
+const issueRoutes = require("./routes/issueRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
+
+const {
+    notFound,
+    errorHandler
+} = require("./middleware/errorMiddleware");
+
 const app = express();
 
-// Security middleware
+// Middleware
 app.use(helmet());
 
-// CORS configuration
 app.use(
     cors({
         origin: process.env.CLIENT_URL ||
@@ -15,15 +23,23 @@ app.use(
     })
 );
 
-// Parse incoming JSON requests
 app.use(express.json({ limit: "100kb" }));
 
-// Health check endpoint
+// Health check
 app.get("/api/health", (req, res) => {
     res.status(200).json({
         success: true,
         message: "DevTrack API is running"
     });
 });
+
+// API Routes
+app.use("/api/auth", authRoutes);
+app.use("/api/issues", issueRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+
+// Error handling
+app.use(notFound);
+app.use(errorHandler);
 
 module.exports = app;
