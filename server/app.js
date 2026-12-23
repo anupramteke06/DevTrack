@@ -3,6 +3,8 @@ const cors = require("cors");
 const helmet = require("helmet");
 
 const authRoutes = require("./routes/authRoutes");
+const issueRoutes = require("./routes/issueRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
 
 const {
     notFound,
@@ -11,6 +13,7 @@ const {
 
 const app = express();
 
+// Middleware
 app.use(helmet());
 
 app.use(
@@ -30,8 +33,10 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// Authentication routes
+// API Routes
 app.use("/api/auth", authRoutes);
+app.use("/api/issues", issueRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 // Error handling
 app.use(notFound);
